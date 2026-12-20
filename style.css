@@ -1,0 +1,305 @@
+body {
+  background-color: white;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: blue;
+  text-align: center;
+  border-bottom: 3px solid gold;
+  padding-bottom: 10px;
+}
+
+h2 {
+  color: blue;
+}
+
+h3 {
+  color: blue;
+}
+
+a {
+  background-color: blue;
+  color: white;
+  padding: 10px 15px;
+  text-decoration: none;
+  border: 2px solid gold;
+  border-radius: 5px;
+  display: inline-block;
+  margin: 5px 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  background-image: url("IMG-20261220-WA0398.jpg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.25;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+.card {
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 2px solid gold;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 15px 0;
+}
+.card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+h3 {
+  font-size: 22px;
+  margin-top: 0;
+  border-bottom: 2px solid gold;
+  padding-bottom: 8px;
+}
+
+footer {
+  background-color: blue;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  border-top: 5px solid gold;
+  border-radius: 10px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+.search-box {
+  text-align: center;
+  margin: 20px 0;
+}
+
+#search {
+  width: 90%;
+  padding: 15px;
+  font-size: 16px;
+  border: 3px solid blue;
+  border-radius: 25px;
+  outline: none;
+  background-color: white;
+  color: blue;
+}
+
+#search:focus {
+  border: 3px solid gold;
+}
+.filter-box {
+  text-align: center;
+  margin: 10px 0 20px 0;
+}
+
+.filter-box button {
+  background-color: blue;
+  color: white;
+  padding: 12px 15px;
+  margin: 5px;
+  border: 2px solid gold;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.filter-box button:active {
+  background-color: gold;
+  color: blue;
+}
+.whatsapp-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: green;
+  color: white;
+  padding: 15px 20px;
+  border: 2px solid white;
+  border-radius: 30px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.contact-box {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 3px solid blue;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0 80px 0;
+  text-align: center;
+}
+
+.contact-box h3 {
+  border-bottom: none;
+}
+
+.whatsapp-link {
+  background-color: green;
+  border: 2px solid gold;
+}
+.booking-box {
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 3px solid gold;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0 90px 0;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.booking-box h3 {
+  border-bottom: none;
+  font-size: 24px;
+}
+
+.booking-box input,
+.booking-box select {
+  width: 90%;
+  padding: 14px;
+  margin: 8px 0;
+  font-size: 16px;
+  border: 2px solid blue;
+  border-radius: 8px;
+  background-color: white;
+  color: blue;
+  box-sizing: border-box;
+}
+
+.booking-box button {
+  width: 90%;
+  background-color: green;
+  color: white;
+  padding: 15px;
+  margin-top: 10px;
+  border: 2px solid gold;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.booking-box button:active {
+  background-color: blue;
+}
+.about-box,
+.faq-box {
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 3px solid blue;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.about-box h3,
+.faq-box h3 {
+  border-bottom: none;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.stats h2 {
+  color: blue;
+  margin: 0;
+  font-size: 24px;
+}
+
+.stats p {
+  color: black;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.faq-btn {
+  width: 100%;
+  background-color: blue;
+  color: white;
+  padding: 14px;
+  margin: 6px 0;
+  border: 2px solid gold;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  text-align: left;
+}
+
+.faq-answer {
+  display: none;
+  background-color: white;
+  border: 2px solid gold;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+body {
+  padding-bottom: 90px;
+}
+
+.rooms-badge {
+  background-color: green;
+  color: white;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.bottom-menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: blue;
+  border-top: 4px solid gold;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  z-index: 99;
+  box-sizing: border-box;
+}
+
+.bottom-menu a {
+  background-color: transparent;
+  border: none;
+  color: white;
+  padding: 5px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.whatsapp-btn {
+  bottom: 75px;
+}
+
+#topBtn {
+  display: none;
+  position: fixed;
+  bottom: 140px;
+  right: 20px;
+  background-color: gold;
+  color: blue;
+  padding: 12px 15px;
+  border: 2px solid blue;
+  border-radius: 25px;
+  font-weight: bold;
+  z-index: 100;
+}
+
+.credit {
+  text-align: center;
+  color: blue;
+  font-weight: bold;
+  padding: 20px 10px 40px 10px;
+}

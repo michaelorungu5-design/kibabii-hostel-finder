@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kibabii Hostel Finder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Kibabii Hostel Finder</h1>
+  <p>Find a hostel near Kibabii University</p>
+    <div class="search-box">
+    <input type="text" id="search" placeholder="Search hostel... mfano Sunrise" onkeyup="searchHostel()">
+    </div>  <div class="filter-box">
+    <button onclick="sortByPrice()">Bei Nafuu Kwanza</button>
+    <button onclick="sortByDistance()">Karibu na Gate</button>
+    <button onclick="showAll()">Zote</button>
+    </div>
+<div class="card">
+  <h3>Sunrise Hostel</h3>
+  <p>Price: KSh 9,500 per semester</p>
+  <p>Distance: 5 minutes from gate</p>
+  <a href="tel:0142972310">Call: 0142 972 310</a>
+  <br>
+  <a href="tel:0758379716">Call: 0758 379 716</a>
+  <ul>
+</div>
+    <li>Water available</li>
+    <li>WiFi</li>
+    <li>Security guard</li>
+    <li>Single room</li>
+  </ul>
+
+  <h3>Green View Hostel</h3>
+  <p>Price: KSh 12,000 per semester</p>
+  <p>Distance: 10 minutes from gate</p>
+  <a href="tel:0142972310">Call: 0142 972 310</a>
+  <ul>
+    <li>Water available</li>
+    <li>Bed and mattress</li>
+    <li>Security guard</li>
+  </ul>
+    <div class="card">
+    <h3>Blue Gate Hostel</h3>
+    <p><b>Price:</b> KSh 8,000 per semester</p>
+    <p><b>Distance:</b> 7 minutes from gate</p>
+    <ul>
+      <li>Water available</li>
+      <li>Shared room</li>
+      <li>Security guard</li>
+      <li>Kitchen available</li>
+    </ul>
+    <a href="tel:0758379716">Call: 0758 379 716</a>
+  </div>
+
+  <div class="card">
+    <h3>Gold Star Hostel</h3>
+    <p><b>Price:</b> KSh 15,000 per semester</p>
+    <p><b>Distance:</b> 3 minutes from gate</p>
+    <ul>
+      <li>Water available</li>
+      <li>WiFi</li>
+      <li>Bed and mattress</li>
+      <li>Single room</li>
+      <li>Security guard</li>
+    </ul>
+    <a href="tel:0142972310">Call: 0142 972 310</a>
+    <a href="tel:0758379716">Call: 0758 379 716</a>
+  </div>
+
+  <footer>
+    <p>Kibabii Hostel Finder</p>
+    <p>Knowledge for Development</p>
+  </footer>  <script>
+    function searchHostel() {
+      var input = document.getElementById("search").value.toLowerCase();
+      var cards = document.getElementsByClassName("card");
+
+      for (var i = 0; i < cards.length; i++) {
+        var text = cards[i].innerText.toLowerCase();
+
+        if (text.includes(input)) {
+          cards[i].style.display = "block";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    }
+  </script>
+    <script>
+    function getNumber(text) {
+      return parseInt(text.replace(/[^0-9]/g, ""));
+    }
+
+    function sortCards(type) {
+      var cards = Array.from(document.getElementsByClassName("card"));
+      var footer = document.getElementsByTagName("footer")[0];
+
+      cards.sort(function(a, b) {
+        var aText = a.innerText;
+        var bText = b.innerText;
+
+        if (type === "price") {
+          var aPrice = getNumber(aText.split("Distance")[0]);
+          var bPrice = getNumber(bText.split("Distance")[0]);
+          return aPrice - bPrice;
+        } else {
+          var aDistance = parseInt(aText.split("Distance:")[1]);
+          var bDistance = parseInt(bText.split("Distance:")[1]);
+          return aDistance - bDistance;
+        }
+      });
+
+      for (var i = 0; i < cards.length; i++) {
+        document.body.insertBefore(cards[i], footer);
+        cards[i].style.display = "block";
+      }
+    }
+
+    function sortByPrice() {
+      sortCards("price");
+    }
+
+    function sortByDistance() {
+      sortCards("distance");
+    }
+
+    function showAll() {
+      document.getElementById("search").value = "";
+      var cards = document.getElementsByClassName("card");
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].style.display = "block";
+      }
+    }
+    </script>
+    <a class="whatsapp-btn" href="https://wa.me/254758379716?text=Hello,%20nahitaji%20hostel%20karibu%20na%20Kibabii%20University" target="_blank">
+    WhatsApp
+  </a>
+
+  <div class="contact-box">
+    <h3>Need Help Finding a Hostel?</h3>
+    <p>Call or WhatsApp us, tutakusaidia kupata room.</p>
+    <a href="tel:0142972310">Call: 0142 972 310</a>
+    <a href="tel:0758379716">Call: 0758 379 716</a>
+    <a class="whatsapp-link" href="https://wa.me/254758379716?text=Hello,%20nahitaji%20hostel" target="_blank">Chat on WhatsApp</a>
+  </div>
+    <div class="booking-box">
+    <h3>Book a Room</h3>
+    <p>Jaza hii, itatumwa WhatsApp.</p>
+
+    <input type="text" id="studentName" placeholder="Jina lako">
+    <input type="text" id="studentPhone" placeholder="Namba yako ya simu">
+
+    <select id="hostelName">
+      <option>Sunrise Hostel</option>
+      <option>Green View Hostel</option>
+      <option>Blue Gate Hostel</option>
+      <option>Gold Star Hostel</option>
+    </select>
+
+    <select id="roomType">
+      <option>Single Room</option>
+      <option>Shared Room</option>
+    </select>
+
+    <button onclick="bookRoom()">Book via WhatsApp</button>
+    </div>
+    <script>
+    function bookRoom() {
+      var name = document.getElementById("studentName").value;
+      var phone = document.getElementById("studentPhone").value;
+      var hostel = document.getElementById("hostelName").value;
+      var room = document.getElementById("roomType").value;
+
+      if (name === "" || phone === "") {
+        alert("Tafadhali jaza jina na namba ya simu");
+        return;
+      }
+
+      var message = "Hello, naitwa " + name +
+                    ". Namba yangu ni " + phone +
+                    ". Nahitaji " + room +
+                    " pale " + hostel + ".";
+
+      var link = "https://wa.me/254758379716?text=" + encodeURIComponent(message);
+      window.open(link, "_blank");
+    }
+        </script>
+    <div class="about-box">
+    <h3>About Kibabii Hostel Finder</h3>
+    <p>
+      Tunawasaidia wanafunzi wa Kibabii University kupata hostel
+      safi, salama na karibu na gate.
+    </p>
+    <p><b>Motto:</b> Knowledge for Development</p>
+
+    <div class="stats">
+      <div>
+        <h2>4</h2>
+        <p>Hostels</p>
+      </div>
+      <div>
+        <h2>8,000</h2>
+        <p>Bei ya kuanzia KSh</p>
+      </div>
+      <div>
+        <h2>3 min</h2>
+        <p>Karibu zaidi na gate</p>
+      </div>
+    </div>
+    </div>  <div class="faq-box">
+    <h3>Maswali na Majibu</h3>
+
+    <button class="faq-btn" onclick="toggleFaq('faq1')">Bei ni ya semester ama mwezi?</button>
+    <div id="faq1" class="faq-answer">
+      <p>Bei zote zilizoandikwa ni za semester moja.</p>
+    </div>
+
+    <button class="faq-btn" onclick="toggleFaq('faq2')">Naweza kulipa pole pole?</button>
+    <div id="faq2" class="faq-answer">
+      <p>Piga simu ama WhatsApp, tutaongea kuhusu malipo.</p>
+    </div>
+
+    <button class="faq-btn" onclick="toggleFaq('faq3')">Hostel ziko na maji na WiFi?</button>
+    <div id="faq3" class="faq-answer">
+      <p>Angalia kila hostel, tumeandika vitu vilivyoko ndani yake.</p>
+    </div>
+
+    <button class="faq-btn" onclick="toggleFaq('faq4')">Naweza kuja kuona room kwanza?</button>
+    <div id="faq4" class="faq-answer">
+      <p>Ndio. Book kwa WhatsApp, tutakupanga siku ya kuja kuona.</p>
+    </div>
+  </div>
+
+  <script>
+    function toggleFaq(id) {
+      var answer = document.getElementById(id);
+      if (answer.style.display === "block") {
+        answer.style.display = "none";
+      } else {
+        answer.style.display = "block";
+      }
+    }
+  </script>
+    <div class="bottom-menu">
+    <a href="#" onclick="window.scrollTo(0,0); return false;">Home</a>
+    <a href="#" onclick="document.getElementById('search').focus(); window.scrollTo(0,0); return false;">Search</a>
+    <a href="tel:0758379716">Call</a>
+    <a href="https://wa.me/254758379716" target="_blank">WhatsApp</a>
+  </div>
+
+  <button id="topBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑ Top</button>
+    <script>
+    var rooms = ["5 Rooms Available", "3 Rooms Available", "8 Rooms Available", "2 Rooms Available"];
+    var allCards = document.getElementsByClassName("card");
+
+    for (var i = 0; i < allCards.length; i++) {
+      var badge = document.createElement("p");
+      badge.className = "rooms-badge";
+      badge.innerText = "● " + rooms[i];
+      allCards[i].insertBefore(badge, allCards[i].children[1]);
+    }
+
+    window.onscroll = function() {
+      var btn = document.getElementById("topBtn");
+      if (document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    };
+    </script>
+    <div class="credit">
+    <p>Made for Kibabii University Students</p>
+    <p>Kibabii Hostel Finder © 2026</p>
+    </div>
+</body>
+</html>
