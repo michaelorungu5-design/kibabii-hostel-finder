@@ -40,7 +40,7 @@ body::before {
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  opacity: 0.25;
+  opacity: 0.5;
   transform: translate(-50%, -50%);
   z-index: -1;
 }
@@ -276,7 +276,7 @@ body {
   color: white;
   padding: 5px;
   margin: 0;
-  font-size: 14px;
+  font-size: 20px;
 }
 
 .whatsapp-btn {
